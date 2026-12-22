@@ -1,0 +1,42 @@
+# ── Secrets ──────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+# ngrok.yml contains the ngrok authtoken
+ngrok.yml
+
+# ── ComfyUI install (upstream project with its own .git; models live here) ──
+Comfy UI/
+
+# ── Models / large binaries ─────────────────────────────
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.zip
+ngrok.exe
+
+# ── Generated output ────────────────────────────────────
+outputs/
+
+# ── Python ──────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ── Node / frontend ─────────────────────────────────────
+node_modules/
+frontend/dist/
+*.log
+
+# ── Editor / OS ─────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

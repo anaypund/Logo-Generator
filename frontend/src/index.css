@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  background-color: #09090b;
+  color: #f4f4f5;
+
+  /* Theme variables */
+  --bg: #09090b;
+  --surface: rgba(18, 18, 20, 0.6);
+  --surface-highlight: rgba(255, 255, 255, 0.03);
+  --primary: #8b5cf6;
+  --primary-2: #7c3aed;
+  --secondary: #ec4899;
+  --accent: #06b6d4;
+  --text: #f4f4f5;
+  --text-muted: #9ca3af;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top right, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 0%, #1e1b4b 0%, #09090b 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Import Inter from Google Fonts as a lightweight baseline (fallback to system fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+
+/* Base typography */
+html,
+body,
+#root {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Center main container by default; components still use their internal max-width */
+.main-wrap {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1200px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Input & textarea polish */
+.glass-input,
+textarea.glass-input {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  color: var(--text);
+}
+
+::placeholder {
+  color: #8b8f95;
+  opacity: 1;
+}
+
+/* Ensure buttons have consistent padding */
+.btn-lg {
+  padding: 0.9rem 1.25rem;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+/* Utility color tokens used by components */
+.bg-surface {
+  background: var(--surface);
+}
+
+.bg-surfaceHighlight {
+  background: linear-gradient(90deg, var(--surface-highlight), transparent);
+}
+
+.text-textMuted {
+  color: var(--text-muted);
+}
+
+.text-white {
+  color: var(--text);
+}
+
+.from-primary {
+  --tw-gradient-from: var(--primary);
+}
+
+.to-secondary {
+  --tw-gradient-to: var(--secondary);
+}
+
+.from-primaryHover {
+  --tw-gradient-from: color-mix(in srgb, var(--primary) 75%, black 25%);
+}
+
+/* Layout helpers */
+.container-center {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+  border-radius: 10px;
+  border: 2px solid #09090b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7c3aed 0%, #6d28d9 100%);
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(18, 18, 20, 0.6);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 12px 48px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-input {
+  background: rgba(9, 9, 11, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-input:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(9, 9, 11, 0.8);
+}
+
+.glass-input:focus {
+  border-color: #8b5cf6;
+  background: rgba(9, 9, 11, 0.9);
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.15),
+    inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .glass-panel {
+    padding: 1.25rem;
+  }
+
+  .gallery-minh {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-minh {
+    min-height: 420px;
+  }
+
+  .sticky {
+    position: static !important;
+  }
+}
+
+/* Gallery min-height helper */
+.gallery-minh {
+  min-height: 700px;
+}
+
+/* Gradient Text Animation */
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Spin Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Floating Animation */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Glow Effect */
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(45deg, #8b5cf6, #ec4899, #06b6d4, #8b5cf6);
+  background-size: 300% 300%;
+  opacity: 0;
+  z-index: -1;
+  filter: blur(8px);
+  transition: opacity 0.3s ease;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.glow-effect:hover::before {
+  opacity: 0.6;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(139, 92, 246, 0.3);
+  color: #f4f4f5;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* Particle Animation */
+@keyframes particle-float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+
+  25% {
+    transform: translate(10px, -15px) scale(1.1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translate(-5px, -30px) scale(0.9);
+    opacity: 0.4;
+  }
+
+  75% {
+    transform: translate(-15px, -15px) scale(1.05);
+    opacity: 0.7;
+  }
+}
+
+/* Rainbow Border Glow */
+@keyframes rainbow-glow {
+  0% {
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.2);
+  }
+
+  33% {
+    border-color: rgba(236, 72, 153, 0.5);
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.4), 0 0 40px rgba(236, 72, 153, 0.2);
+  }
+
+  66% {
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4), 0 0 40px rgba(59, 130, 246, 0.2);
+  }
+
+  100% {
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.2);
+  }
+}
+
+/* Button Pulse */
+@keyframes button-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 10px 40px rgba(139, 92, 246, 0.5), 0 0 30px rgba(236, 72, 153, 0.3);
+  }
+}
